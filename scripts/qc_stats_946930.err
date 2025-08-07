@@ -1,0 +1,4 @@
+[31m[ERRO][0m stat /stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta/results/*.fastq.gz: no such file or directory
+WARNING: -o/--outdir is only possible with -n/--name, ignoring...
+ERROR:root:Nanoget: File provided doesn't exist or the path is incorrect: /stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta/results/*.fastq.gz
+File provided doesn't exist or the path is incorrect: /stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta/results/*.fastq.gz

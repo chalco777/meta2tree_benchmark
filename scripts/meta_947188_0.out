@@ -1,0 +1,54 @@
+[INFO] Running MetaPhlAn on CH41_control
+usage: metaphlan --input_type {fastq,fasta,mapout,sam} [--force]
+                 [--db_dir METAPHLAN_DB] [-x INDEX] [--mapout FILE_NAME]
+                 [--min_mapq_val MIN_MAPQ_VAL] [--no_map] [--tmp_dir ]
+                 [--bt2_ps BowTie2 presets] [--bowtie2_exe BOWTIE2_EXE]
+                 [--bowtie2_build BOWTIE2_BUILD] [--tax_lev TAXONOMIC_LEVEL]
+                 [--min_alignment_len ] [--ignore_eukaryotes]
+                 [--ignore_bacteria] [--ignore_archaea] [--ignore_ksgbs]
+                 [--ignore_usgbs] [--stat_q ] [--perc_nonzero ]
+                 [--ignore_markers IGNORE_MARKERS] [--avoid_disqm] [--stat ]
+                 [-t ANALYSIS TYPE] [--nreads NUMBER_OF_READS]
+                 [--pres_th PRESENCE_THRESHOLD] [-o output file]
+                 [--sample_id_key name] [--use_group_representative]
+                 [--sample_id value] [-s sam_output_file]
+                 [--CAMI_format_output] [--skip_unclassified_estimation]
+                 [--biom_format_output] [--biom_mdelim mdelim] [--profile_vsc]
+                 [--vsc_out VSC_OUT] [--vsc_breadth VSC_BREADTH]
+                 [--long_reads] [--max_gcsd MAX_GCSD]
+                 [--minimap2_exe MINIMAP2_EXE]
+                 [--minimap2_ps minimap2 presets] [--nbases NUMBER_OF_BASES]
+                 [--split_reads] [--split_readlen SPLIT_READLEN] [--nproc N]
+                 [--subsampling SUBSAMPLING] [--mapping_subsampling]
+                 [--subsampling_seed SUBSAMPLING_SEED]
+                 [--subsampling_output SUBSAMPLING_OUTPUT]
+                 [--subsampling_paired SUBSAMPLING_PAIRED] [-1 FORWARD_READS]
+                 [-2 REVERSE_READS] [--install] [--offline] [--force_download]
+                 [--read_min_len READ_MIN_LEN] [--verbose] [-v] [-h]
+                 [INPUT_FILE]
+metaphlan: error: the following arguments are required: --input_type
+Command exited with non-zero status 2
+	Command being timed: "metaphlan /stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta/data/CH41_control.fastq --force"
+	User time (seconds): 4.01
+	System time (seconds): 0.62
+	Percent of CPU this job got: 128%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.59
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 142152
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 154
+	Minor (reclaiming a frame) page faults: 33697
+	Voluntary context switches: 4127
+	Involuntary context switches: 33
+	Swaps: 0
+	File system inputs: 13328
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 2
+[OK] MetaPhlAn done: /stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta/results/metaphlan/CH41_control.metaphlan.tsv

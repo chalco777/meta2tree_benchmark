@@ -1,0 +1,7 @@
+/var/spool/slurm/d/job946980/slurm_script: line 11: /var/spool/slurm/d/job946980/kraken2_bracken_build_946980.log: Permission denied
+[Tue Aug  5 21:05:37 CDT 2025] Starting Kraken2 + Bracken DB build
+Script dir: /var/spool/slurm/d/job946980
+Log file  : /var/spool/slurm/d/job946980/kraken2_bracken_build_946980.log
+
+let's download the standard DB
+Downloading nucleotide gb accession to taxon map...slurmstepd: error: *** JOB 946980 ON c81n-39 CANCELLED AT 2025-08-05T21:06:06 ***

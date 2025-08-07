@@ -1,0 +1,3 @@
+[31m[ERRO][0m stat /stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta/results/*.fastq.gz: no such file or directory
+CRITICAL	root:nanoget.py:get_input()- Nanoget: no reads retrieved.
+Fatal: No reads found in input.

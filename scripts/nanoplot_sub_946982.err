@@ -1,0 +1,4 @@
+[INFO][0m sample by proportion
+[INFO][0m sample by proportion
+ERROR	root:utils.py:check_existance()- Nanoget: File provided doesn't exist or the path is incorrect: /stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta/results/nanoplot_sub/subs/*.fastq
+File provided doesn't exist or the path is incorrect: /stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta/results/nanoplot_sub/subs/*.fastq

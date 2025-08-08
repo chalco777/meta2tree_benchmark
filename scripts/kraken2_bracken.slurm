@@ -3,7 +3,7 @@
 #SBATCH --partition=medium
 #SBATCH --cpus-per-task=24
 #SBATCH --account=proj-gm0001
-#SBATCH --mem=96G
+#SBATCH --mem=174G
 #SBATCH --output=/stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta/results/kraken2_bracken/%x_%A_%a.out
 #SBATCH --array=0-1
 
@@ -43,22 +43,23 @@ echo "[INFO] Kraken2 on ${SAMPLE}"
 
 # ---- Run Bracken (species level) ----
 # For Kraken2 default DBs, k=35 is typical; adjust KMER_LEN if your DB was built differently.
-: "${KMER_LEN:=35}"
-conda deactivate
-conda activate "$BRACKEN_ENV"
+# : "${KMER_LEN:=35}"
+# conda deactivate
+# conda activate "$BRACKEN_ENV"
 
-echo "[INFO] Bracken on ${SAMPLE}"
-"${TIMECMD}" -v bracken \
-  -d "$DB_DIR" \
-  -i "${OUT_DIR}/${SAMPLE}_kraken_report.tsv" \
-  -o "${OUT_DIR}/${SAMPLE}_bracken.tsv" \
-  -w "${OUT_DIR}/${SAMPLE}_outreport_bracken.tsv" \
-  -r 1000 \
-  -l S \
-  -t "$SLURM_CPUS_PER_TASK" \
-  2>>"${METRICFILE}"
+# echo "[INFO] Bracken on ${SAMPLE}"
+# "${TIMECMD}" -v bracken \
+#   -d "$DB_DIR" \
+#   -i "${OUT_DIR}/${SAMPLE}_kraken_report.tsv" \
+#   -o "${OUT_DIR}/${SAMPLE}_bracken.tsv" \
+#   -w "${OUT_DIR}/${SAMPLE}_outreport_bracken.tsv" \
+#   -r 1000 \
+#   -l S \
+#   -t "$SLURM_CPUS_PER_TASK" \
+#   2>>"${METRICFILE}"
+#echo "[OK] Kraken2+Bracken done: ${OUT_DIR}/${SAMPLE}.bracken.S.tsv"
 
-echo "[OK] Kraken2+Bracken done: ${OUT_DIR}/${SAMPLE}.bracken.S.tsv"
+echo "[OK] Kraken2 done"
 sleep 30
 sacct -j "${SLURM_JOB_ID}" \
       --format=JobIDRaw,JobName,State,ExitCode,Elapsed,TotalCPU,CPUTime,MaxRSS,MaxVMSize,AveRSS,AveCPU \

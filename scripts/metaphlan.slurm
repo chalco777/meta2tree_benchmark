@@ -3,7 +3,7 @@
 #SBATCH --account=proj-gm0001
 #SBATCH --partition=medium
 #SBATCH --cpus-per-task=16
-#SBATCH --mem=64G
+#SBATCH --mem=128G
 #SBATCH --output=/stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta/scripts/meta_%A_%a.out
 #SBATCH --mail-type=END,FAIL
 #SBATCH --mail-user=adrianalexandro777@gmail.com
@@ -16,7 +16,7 @@ OUT_DIR=/stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta/results/meta
 
 mkdir -p "${OUT_DIR}"
 DB_DIR=/stornext/snfs170/next-gen/scratch/adrian/databases/metaphlan
-MPA_INDEX=mpa_vJan25_CHOCOPhlAnSGB_202503   # <-- change if you installed another index tag
+MPA_INDEX=mpa_vJan25_CHOCOPhlAnSGB_202503  # <-- change if you installed another index tag
 METAPHLAN_ENV=/stornext/snfs170/next-gen/scratch/adrian/conda_envs/metaphlan
 TIMECMD=/stornext/snfs170/next-gen/scratch/adrian/local/bin/time
 METRICFILE="${OUT_DIR}/metaphlan_${SLURM_JOB_ID}_${SLURM_ARRAY_TASK_ID}.metrics"
@@ -44,7 +44,6 @@ echo "[INFO] Running MetaPhlAn on ${SAMPLE}"
   --input_type fastq \
   --db_dir "$DB_DIR" \
   --long_reads \
-  --index "$MPA_INDEX" \
   --nproc "$SLURM_CPUS_PER_TASK" \
   --mapout "${OUT_DIR}/${SAMPLE}_map" \
   -s "${OUT_DIR}/${SAMPLE}.mm2.sam" \

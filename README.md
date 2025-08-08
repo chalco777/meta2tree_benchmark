@@ -1,52 +1,76 @@
 
 
+# Benchmarking of Meta2tree
+
+In this repository you can find the scripts and results of the benchmarking of meta2tree against other taxonomic profiling tools in 2 human gut microbiome samples. The objective is to evaluate the rate of species recovery.
+
+## Software installation
+
+To download all the necessary softwares for this analysis, please click [here](scripts/Taxo_software_install.md)
+
 ## Samples 
 
-Original samples. Copied to /stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta/data
-`/stornext/snfs190/next-gen/ONT/PromethION/PCA100052_2025-06-25_Run1/CMMR-GCIDP3-p1825-CH-41/20250625_1200_1G_PBE42281_8ddbf2ee/fastq_new/CH41_control.unaligned.bam`
-`/stornext/snfs190/next-gen/ONT/PromethION/PCA100052_2025-06-25_Run1/CMMR-GCIDP3-p1825-PCO-1271/20250625_1200_1H_PBE42052_fcb084c9/fastq_new/PCO1271_control.unaligned.bam`
+Original samples. Copied to `r2t_meta/data`
 
-## Installing software
+```text
+/stornext/snfs190/next-gen/ONT/PromethION/PCA100052_2025-06-25_Run1/CMMR-GCIDP3-p1825-CH-41/20250625_1200_1G_PBE42281_8ddbf2ee/fastq_new/CH41_control.fastq
+/stornext/snfs190/next-gen/ONT/PromethION/PCA100052_2025-06-25_Run1/CMMR-GCIDP3-p1825-PCO-1271/20250625_1200_1H_PBE42052_fcb084c9/fastq_new/PCO1271_control.fastq
+```
 
-conda create -y -n metaphlan -c conda-forge -c bioconda metaphlan bowtie2
-metaphlan --install --db_dir "$PWD/metaphlan"
+Download human genome for filtering 
+```bash
+datasets download genome accession GCA_009914755.4 --include ge
+nome --assembly-source genbank
+```
 
-
-### Get las kraken2 version. In conda the last available is 2.1.3
-conda create -y -n kraken2 -c conda-forge perl wget rsync tar coreutils
-export K2_PREFIX=/stornext/snfs170/next-gen/scratch/adrian/software/kraken2-2.1.6
-mkdir -p "$K2_PREFIX" /stornext/snfs170/next-gen/scratch/adrian/software/src
-cd /stornext/snfs170/next-gen/scratch/adrian/software/src
-git clone --branch v2.1.6 --depth 1 https://github.com/DerrickWood/kraken2.git kraken2-2.1.6-src
-cd kraken2-2.1.6-src
-./install_kraken2.sh "$K2_PREFIX"
-
-kraken2-build --standard --db 
-
-
-conda create -y -n bracken -c bioconda -c conda-forge bracken=3.1
-
-conda create -y -n sylph -c bioconda sylph
-wget http://faust.compbio.cs.cmu.edu/sylph-stuff/gtdb-r226-c200-dbv1.syldb
-
-
-## Installing long QC software
-conda create -y -n seqkit -c bioconda seqkit=2.10.0
-conda create -y -n nanoplot python=3.11 pip
-conda activate nanoplot
-pip install nanoplot
-
-conda create -y -n filtlong -c bioconda filtlong
-conda create -y -n porechop_abi -c bioconda porechop_abi
-git clone https://github.com/lh3/seqtk.git
-cd seqtk
-make -j"$(nproc)"
-ln -s /download/path/seqtk/seqtk \
-      /local/bin/seqtk
-
-conda install -y -c bioconda -c conda-forge nanostat # On nanoplot env
-
+## Runing Metaphlan+Sylph
 
 Antes de correr nuestro fastq, hacemos un pequeño submuestreo, para asegurarnos que Metaphlan y Sylph funcionarán correctamente. Para asegurar un buen resultado, elegimos reads con un minimo de calidad (QScore 10) y longitud (1000). Of course the following command assumes  the 10% of your fastq reads is more than 100 000
 
 cat CH41_control.fastq | seqkit sample -p 0.1 | seqkit seq --min-len 1000 --min-qual 10 | seqkit head -n 100000 -o CH41_control_test.fastq
+
+When running Metaphlan4 I got the following warning repeteadly, and no species was detected (UNKNOWN 100%)
+
+```text
+Thu Aug  7 08:49:46 2025: [Warning] Small minimap index found at: /stornext/snfs170/next-gen/scratch/adrian/databases/metaphlan/mpa_vJan25_CHOCOPhlAnSGB_202503_xasm20_B3_O3_12.mmi, please check and remove if needed
+Thu Aug  7 09:07:43 2025: [Warning] Warning: No species were detected.
+
+```
+As it turned out, it was a problem of the limited memory when creating hte minimap2 index, because I had assigned a maximum of 16G to the SLURM job. This command creates the minimap index, and, take into account requires significantly more memory
+```bash
+salloc --partition=medium --cpus-per-task=8 --mem=100G
+minimap2 -x asm20 -B 3 -O 3,12 -d mpa_vJan
+25_CHOCOPhlAnSGB_202503_xasm20_B3_O3_12.mmi mpa_vJan25_CHOCOPhlAnSGB_202503.fna
+```
+Then, I ran successfully metaphlan and sylph on the human gut microbiome samples
+```bash
+sbatch sylph.slurm
+sbatch metaphlan.slurm
+```
+Now let's combine metaphlan results across samples with their handy script
+```bash
+cd results/metaphlan
+merge_metaphlan_tables.py *.metaphlan.tsv > merged_abundance_metaphlan.txt
+```
+
+### Running Kraken2
+
+For running Bracken on our readset we'll need to define the read length parameter. That is usually done in short reads by setting it (it is recommended) to the [minimun] (https://github.com/jenniferlu717/Bracken/issues/201?utm) read length. However, specific analysis for the effect of read length in Nanopore reads, which are highly variable in size, haven't been done, so pipelines as [taxprofiler] (https://github.com/nf-core/taxprofiler/pull/181) do not run Bracken on them. If you are more interested in latest updates on that, this paper from  [Šikić et al.] (https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-024-05634-8) states that Bracken length-aware correction significantly helps for PacBio reads, which have less size variability than Nanopore reads. However the results for Nanopore reads showed that Bracken actually didn't help. Indeed, for the ONT-Zymo Mock Community, Kraken2’s genome-count error was 18.9 %, while Bracken increased it to 27.1 %. Šikić et al. settled the read length parameter to the average read length of their samples. You can see the values they used in their github [repository] (https://github.com/lbcb-sci/MetagenomicsBenchmark/blob/master/all_commands.txt)
+
+If you would like to use bracken, first you should build its database separately for every sample, specifying the read length parameter `-l`, like this:
+
+```bash
+bracken-build -d . -t 24 -k -35 -l 1000
+```
+
+Howver for our case, as we only want the basic taxonomic detection for the benchmark of read2tree, we won't need the specific higher-level abundances that Bracken provides.
+
+```SECCION how does kraken works?
+Kraken classifies each read by extracting its k-mers and, based on the combined prediction of all its k-mers, assigns the read to the most specific taxon. So it gives you the number of reads classified per taxon. However, if genomes share many sequences, Kraken will assign those reads to a higher taxonomic level and won’t give you species-level resolution. What Bracken does, using a Bayesian model, is redistribute those ambiguous reads back to their original species. In that way it gives you more specific abundances.
+```
+
+So after commenting the Bracken section, I executed Kraken2 with
+```bash
+sbatch kraken2_bracken.slurm
+
+```

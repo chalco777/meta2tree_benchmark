@@ -26,15 +26,13 @@ def find_reports(root: Path):
 
 def acc_tax_from_report(report: Path):
     out = run(["dataformat","tsv","genome","--inputfile",str(report),
-               "--fields","accession,tax-id"])
-    pairs, rdr = [], csv.reader(out.decode().splitlines(), delimiter="\t")
-    header = next(rdr, None)
-    if not header: return pairs
-    i_acc, i_tax = header.index("accession"), header.index("tax-id")
-    for row in rdr:
-        acc, tax = row[i_acc].strip(), row[i_tax].strip()
-        if acc and tax: pairs.append((acc,tax))
-    return pairs
+               "--fields","accession,organism-tax-id","--force"])
+    lines = out.decode().splitlines()
+    if not lines: return []
+    rdr = csv.reader(lines[1:], delimiter="\t")  # salta la cabecera
+    return [(r[0].strip(), r[1].strip()) for r in rdr if len(r) >= 2 and r[0] and r[1]]
+
+
 
 def fetch_lineage(taxid: str):
     j = run(["datasets","summary","taxonomy","taxon",taxid,"--as-json-lines"])

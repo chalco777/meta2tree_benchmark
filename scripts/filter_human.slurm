@@ -32,6 +32,8 @@ for FQ in "${DATA_DIR}"/*_control.fastq; do
 
   OUT_BAM="${BAM_DIR}/${SAMPLE}_vs_human.bam"
   OUT_UNMAPPED="${UNMAPPED_DIR}/${SAMPLE}_unmapped.fastq"
+  OUT_FLAGSTAT="${OUT_BAM%.bam}.flagstat.txt"
+
 
   echo "[INFO] Mapping ${BN} -> ${OUT_BAM}"
   minimap2 -t "$T" -x map-ont -a "$REF_MMI" "$FQ" \
@@ -39,6 +41,9 @@ for FQ in "${DATA_DIR}"/*_control.fastq; do
 
   echo "[INFO] Extracting unmapped reads -> ${OUT_UNMAPPED}"
   samtools fastq -@ "$T" -f 4 "$OUT_BAM" > "$OUT_UNMAPPED"
+
+  echo "[INFO] samtools flagstat -> ${OUT_FLAGSTAT}"
+  samtools flagstat -@ "$T" "$OUT_BAM" > "$OUT_FLAGSTAT"
 
 done
 echo "Done"

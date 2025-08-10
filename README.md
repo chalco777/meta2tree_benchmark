@@ -17,11 +17,29 @@ Original samples. Copied to `r2t_meta/data`
 /stornext/snfs190/next-gen/ONT/PromethION/PCA100052_2025-06-25_Run1/CMMR-GCIDP3-p1825-PCO-1271/20250625_1200_1H_PBE42052_fcb084c9/fastq_new/PCO1271_control.fastq
 ```
 
-Download human genome for filtering 
+Download complete human genome T2T-CHM13v2.0 for filtering 
 ```bash
 datasets download genome accession GCA_009914755.4 --include ge
 nome --assembly-source genbank
 ```
+
+Filtering of the human reads was done with the following script `scripts/filter_human.slurm`
+```bash
+sbatch scripts/filter_human.slurm
+```
+
+Also, the average length of the mapped and unmapped reads can be obtain with
+```bash
+sbatch scripts/avg_readlen.sh
+```
+However take into acount that the average count for secondary/supplementary reads will be equal to that of supplementary reads, as secundary reads have in their seq field an "*", which this script excludes. If you want to check for that, then do
+```bash
+srun samtools view -f 0x100 CH41_control_vs_human.bam \
+| head -n 100000 \
+| awk '{n++; if($10=="*"||$10=="") m++} END{print n, m}'
+```
+If n equals m, then all the secondary reads have an "*" in their seq field and won't be considered by `scripts/avg_readlen.sh`
+
 
 ## Runing Metaphlan+Sylph
 

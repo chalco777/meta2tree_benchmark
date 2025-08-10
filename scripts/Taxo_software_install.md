@@ -33,11 +33,9 @@ And then install and build in a single command the last standard version
 ```bash
 kraken2-build --standard --db "$YOUR_DB_FOLDER_PATH"
 ```
-Adding protozoa
+Downloading the Kraken2 pluspf that contains protozoa and fungi. For that see `scripts/build_kraken_plus.slurm`
 ```bash
-kraken2-build --download-library protozoa --db "$YOUR_DB_FOLDER_PATH" --threads 24
-kraken2-build --download-library fungi --db "$YOUR_DB_FOLDER_PATH" --threads 24
-kraken2-build --build --db "$DB" --threads 24
+sbatch scripts/build_kraken_plus.slurm
 ```
 
 Now, the last version of bracken is available on conda, which makes things easier
@@ -66,29 +64,24 @@ wget http://faust.compbio.cs.cmu.edu/sylph-stuff/tara-eukmags-c200-v0.3.syldb
 ```
 
 Create custom database for Cryptosporidium
-salloc --partition=medium --cpus-per-task=24 --mem=100G --job-name=kr_proto
+```bash
 conda activate ncbi-datasets
 for TX in Cryptosporidium Giardia Plasmodium Toxoplasma Trypanosoma Leishmania Trichomonas; do
   datasets download genome taxon "$TX" \
     --assembly-source refseq \
-    --annotated \
+    --preview \
     --assembly-level complete,chromosome,scaffold \
     --include genome \
     --filename ${TX}.zip
   unzip -o ${TX}.zip -d ${TX}
 done
 
- List all FASTA files (Sylph accepts .fna.gz / .fa.gz / .fa)
+#List all FASTA files (Sylph accepts .fna.gz / .fa.gz / .fa)
 find . -type f -regex '.*\.\(fna\|fa\)\(\.gz\)?$' > protozoa_fna_list.txt
 #Build Sylph database
 sylph sketch -l protozoa_fna_list.txt -o protozoa-c200.syldb -t 32
 
-
-# Using read sketches from A)
-sylph profile imgvr_c200_v0.3.0.syldb \
-             fungi-refseq-2024-07-25-c200-v0.3.syldb \
-             protozoa-c200.syldb \
-             sylsp/*.sylsp -t 32 -o sylph_raw.tsv
+```
 
 Also, let's download sylph's tool for adding taxnonomic information to our samples
 ```bash
@@ -107,7 +100,6 @@ Next, we download the taxonomy files for sylph databases
 sylph-tax download --download-to sylph-tax/
 
 ```
-
 
 # 2) Annotate: pass the “identifiers” for the DBs you used,
 #    plus your *custom* taxonomy file for the protozoa DB (see below).
@@ -174,7 +166,7 @@ ln -s /download/path/seqtk/seqtk \
 
 conda install -y -c bioconda -c conda-forge nanostat # On nanoplot env
 ```bash
-conda create -y -n ncbi-datasets -c conda-forge ncbi-datasets-cli
+conda create -y -n ncbi-datasets311 -c conda-forge python=3.11 ncbi-datasets-cli
 ```
 
 

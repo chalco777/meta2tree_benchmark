@@ -1,8 +1,0 @@
-[INFO][0m sample by number
-[INFO][0m loading all sequences into memory...
-[INFO][0m 0 sequences outputted
-[INFO][0m sample by number
-[INFO][0m loading all sequences into memory...
-[INFO][0m 0 sequences outputted
-CRITICAL	root:nanoget.py:get_input()- Nanoget: no reads retrieved.
-Fatal: No reads found in input.

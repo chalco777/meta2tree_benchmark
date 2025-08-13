@@ -55,12 +55,14 @@ Thu Aug  7 09:07:43 2025: [Warning] Warning: No species were detected.
 
 ```
 As it turned out, it was a problem of the limited memory when creating hte minimap2 index, because I had assigned a maximum of 16G to the SLURM job. This command creates the minimap index, and, take into account requires significantly more memory
+
 ```bash
 salloc --partition=medium --cpus-per-task=8 --mem=100G
 minimap2 -x asm20 -B 3 -O 3,12 -d mpa_vJan
 25_CHOCOPhlAnSGB_202503_xasm20_B3_O3_12.mmi mpa_vJan25_CHOCOPhlAnSGB_202503.fna
 ```
 Then, I ran successfully metaphlan and sylph on the human gut microbiome samples
+
 ```bash
 sbatch sylph.slurm
 sbatch metaphlan.slurm
@@ -70,8 +72,11 @@ Now let's combine metaphlan results across samples with their handy script
 cd results/metaphlan
 merge_metaphlan_tables.py *.metaphlan.tsv > merged_abundance_metaphlan.txt
 ```
+subsection
+For the sylph.slurm script the helper sylhp tool `sylph-tax` should be present in the PATH, to incorporate the taxonomy information to the sylph abundance profile and generate the files ending in `.sylphmpa`
+end of subsection
 
-### Running Kraken2
+## Running Kraken2
 
 For running Bracken on our readset we'll need to define the read length parameter. That is usually done in short reads by setting it (it is recommended) to the [minimun] (https://github.com/jenniferlu717/Bracken/issues/201?utm) read length. However, specific analysis for the effect of read length in Nanopore reads, which are highly variable in size, haven't been done, so pipelines as [taxprofiler] (https://github.com/nf-core/taxprofiler/pull/181) do not run Bracken on them. If you are more interested in latest updates on that, this paper from  [Šikić et al.] (https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-024-05634-8) states that Bracken length-aware correction significantly helps for PacBio reads, which have less size variability than Nanopore reads. However the results for Nanopore reads showed that Bracken actually didn't help. Indeed, for the ONT-Zymo Mock Community, Kraken2’s genome-count error was 18.9 %, while Bracken increased it to 27.1 %. Šikić et al. settled the read length parameter to the average read length of their samples. You can see the values they used in their github [repository] (https://github.com/lbcb-sci/MetagenomicsBenchmark/blob/master/all_commands.txt)
 
@@ -87,8 +92,22 @@ Howver for our case, as we only want the basic taxonomic detection for the bench
 Kraken classifies each read by extracting its k-mers and, based on the combined prediction of all its k-mers, assigns the read to the most specific taxon. So it gives you the number of reads classified per taxon. However, if genomes share many sequences, Kraken will assign those reads to a higher taxonomic level and won’t give you species-level resolution. What Bracken does, using a Bayesian model, is redistribute those ambiguous reads back to their original species. In that way it gives you more specific abundances.
 ```
 
-So after commenting the Bracken section, I executed Kraken2 with
+So after commenting the Bracken section, I executed Kraken2 on the PulsPF database with
 ```bash
 sbatch kraken2_bracken.slurm
 
+```
+
+## Running meta2tree
+
+First, a small subset of bacteria species, the clade o_enterobacterales, was downlaoded, using a minimum fraction of covered species of 0.8 and 1000 gene markers. Also, reads were downsampled to a test set of 100kb using
+
+```bash
+cat CH41_control_unmapped.fastq | seqkit sample -p 0.1 | seqkit seq --min-len 1000 --min-qual 10 | seqkit head -n 100000 -o CH41_control_test.fastq
+```
+The tree was generated running iqtree with
+
+```bash
+cd r2t_test #output r2t dir
+iqtree -T 16 -s concat_*_aa.phy  -bb 1000 
 ```

@@ -9,9 +9,9 @@
 
 
 # ---- Paths ----
-DATA_DIR=/stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta/data
+DATA_DIR=/stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta/results/human_filtering/unmapped_fastq
 OUT_DIR=/stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta/results/kraken2_bracken
-DB_DIR=/stornext/snfs170/next-gen/scratch/adrian/databases/kraken2
+DB_DIR=/stornext/snfs170/next-gen/scratch/adrian/databases/kraken2_pluspf_20250714
 KRAKEN_ENV=/stornext/snfs170/next-gen/scratch/adrian/conda_envs/kraken2   # or .../kraken2_bracken if you made one
 BRACKEN_ENV=/stornext/snfs170/next-gen/scratch/adrian/conda_envs/bracken
 TIMECMD=/stornext/snfs170/next-gen/scratch/adrian/local/bin/time
@@ -20,7 +20,7 @@ METRICFILE="${OUT_DIR}/k2_br_${SLURM_JOB_ID}_${SLURM_ARRAY_TASK_ID}.metrics"
 mkdir -p "${OUT_DIR}"
 
 # ---- Samples ----
-SAMPLES=(CH41_control PCO1271_control)
+SAMPLES=(CH41_control_unmapped PCO1271_control_unmapped)
 SAMPLE="${SAMPLES[$SLURM_ARRAY_TASK_ID]}"
 
 READ="${DATA_DIR}/${SAMPLE}.fastq"

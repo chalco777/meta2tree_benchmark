@@ -11,7 +11,7 @@
 
 
 # ---- Paths ----
-DATA_DIR=/stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta/data
+DATA_DIR=/stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta/results/human_filtering/unmapped_fastq
 OUT_DIR=/stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta/results/metaphlan
 
 mkdir -p "${OUT_DIR}"
@@ -24,7 +24,7 @@ METRICFILE="${OUT_DIR}/metaphlan_${SLURM_JOB_ID}_${SLURM_ARRAY_TASK_ID}.metrics"
 
 # ---- Samples (single-end) ----
 #SAMPLES=(CH41_control)
-SAMPLES=(CH41_control PCO1271_control)
+SAMPLES=(CH41_control_unmapped PCO1271_control_unmapped)
 
 SAMPLE="${SAMPLES[$SLURM_ARRAY_TASK_ID]}"
 

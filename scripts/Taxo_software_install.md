@@ -75,12 +75,10 @@ for TX in Cryptosporidium Giardia Plasmodium Toxoplasma Trypanosoma Leishmania T
     --filename ${TX}.zip
   unzip -o ${TX}.zip -d ${TX}
 done
-
 #List all FASTA files (Sylph accepts .fna.gz / .fa.gz / .fa)
 find . -type f -regex '.*\.\(fna\|fa\)\(\.gz\)?$' > protozoa_fna_list.txt
 #Build Sylph database
 sylph sketch -l protozoa_fna_list.txt -o protozoa-c200.syldb -t 32
-
 ```
 
 Also, let's download sylph's tool for adding taxnonomic information to our samples
@@ -114,9 +112,6 @@ sylph-tax merge taxprof_*.sylphmpa --column relative_abundance -o merged_abundan
 
 ## Meta2tree
 
-```bash
-
-**Read2Tree**
 
 ```bash
 ## Create conda env
@@ -136,12 +131,12 @@ conda install -n r2t_meta -c conda-forge -c bioconda "pysam>=0.22" dendropy libd
 ## Install required softwares
 conda install -c bioconda mafft iqtree minimap2 samtools -y
 
-## Clone minimap2 branch of read2tree
-git clone --branch metagenomics https://github.com/DessimozLab/read2tree.git 
+## Clone the METAGENOMICS branch of read2tree
+git clone --branch metagenomics https://github.com/DessimozLab/read2tree.git r2t_meta
 cd read2tree 
 python setup.py install
+pyp install pyham
 ## read2tree will be placed in the default bin folder of your Conda installation
-```bash
 
 ```
 

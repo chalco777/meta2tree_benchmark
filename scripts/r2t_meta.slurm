@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=r2t_3test
 #SBATCH --account=proj-gm0001
-#SBATCH --partition=medium
+#SBATCH --partition=long
 #SBATCH --cpus-per-task=24
 #SBATCH --mem=96G
 #SBATCH --output=r2t_meta_test_%j.out
@@ -19,7 +19,7 @@ OUT_DIR="${R2T_TEST_DIR}/r2t_test3"
 LOGDIR=${R2T_TEST_DIR}
 
 READS_DIR="${PROJECT}/results/human_filtering/unmapped_fastq"
-READS="${READS_DIR}/PCO1271_control_unmapped.fastq"
+READS="${READS_DIR}/PCO1271_control_test.fastq"
 
 # -------- Parameters for ONT --------
 T="${SLURM_CPUS_PER_TASK}"
@@ -38,7 +38,7 @@ echo "[INFO] Running Read2Tree (ONT) on ${READS}"
   --reads "${READS}" \
   --output_path "${OUT_DIR}" \
   --dna_reference "${DNA_REF}" \
-  --read_type long-ont \
+  --read_type "-ax map-ont" \
   --threads "${T}" \
 
 echo "[OK] Finished. Tree(s) and concatenated alignments are in: ${OUT_DIR}"

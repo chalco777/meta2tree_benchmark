@@ -39,7 +39,7 @@ echo "[INFO] Running Read2Tree (ONT) on ${READS}"
   --reads "${READS}" \
   --output_path "${OUT_DIR}" \
   --dna_reference "${DNA_REF}" \
-  --read_type long-ont \
+  --read_type "-ax map-ont" \
   --threads "${T}"
 
 echo "[OK] Finished. Tree(s) and concatenated alignments are in: ${OUT_DIR}"

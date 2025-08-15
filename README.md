@@ -108,6 +108,16 @@ cat CH41_control_unmapped.fastq | seqkit sample -p 0.1 | seqkit seq --min-len 10
 The tree was generated running iqtree with
 
 ```bash
+sbatch r2t_meta_test.slurm
 cd r2t_test #output r2t dir
 iqtree -T 16 -s concat_*_aa.phy  -bb 1000 
+```
+
+However no consensus was generated for any species in the reference, so I tried again with a bigger subsample and selecting just 4 species from OMA to build the reference. These 4 species were chosen because of their high relative abundance based on Kraken2 results. Also, added the python profiling tools line_profiler and py-spy to the script to see the progress and spot any possible slow step that could affect performance.
+
+```bash
+
+cat PCO1271_control_unmapped.fastq | seqkit sample -p 0.1 | seqkit seq --min-len 1000 --min-qual 10 | seqkit head -n 200000 -o PCO1271_control_test2.fastq
+sbatch r2t_meta.slurm
+
 ```

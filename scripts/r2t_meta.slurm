@@ -19,7 +19,7 @@ OUT_DIR="${R2T_TEST_DIR}/r2t_test3"
 LOGDIR=${R2T_TEST_DIR}
 
 READS_DIR="${PROJECT}/results/human_filtering/unmapped_fastq"
-READS="${READS_DIR}/PCO1271_control_test.fastq"
+READS="${READS_DIR}/PCO1271_control_test2.fastq"
 
 # -------- Parameters for ONT --------
 T="${SLURM_CPUS_PER_TASK}"
@@ -30,16 +30,19 @@ METRICFILE_RESOLVED="${METRICFILE//%A/${SLURM_ARRAY_JOB_ID:-$SLURM_JOB_ID}}"
 
 
 echo "[INFO] Running Read2Tree (ONT) on ${READS}"
+export CP=1
+export LP=1
+export LP_ADD_MODULE="read2tree.Mapper"
 
 # -------- Single-sample run (your current test) --------
-"${TIMECMD}" -v read2tree \
+python ${PROJECT}/scripts/profile_r2t.py -v read2tree \
   --tree \
   --standalone_path "${MARKER_DIR}" \
   --reads "${READS}" \
   --output_path "${OUT_DIR}" \
   --dna_reference "${DNA_REF}" \
   --read_type "-ax map-ont" \
-  --threads "${T}" \
+  --threads "${T}"
 
 echo "[OK] Finished. Tree(s) and concatenated alignments are in: ${OUT_DIR}"
 

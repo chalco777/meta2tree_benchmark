@@ -43,6 +43,19 @@ if DO_LP:
         except Exception as e:
             print(f"[WARN] add_function(s) failed: {e}", file=sys.stderr)
 
+def call_main(target):
+    argv = sys.argv[1:]
+    exe  = sys.argv[0]
+    # Prefer the 2-arg signature; fall back gracefully
+    try:
+        return target(argv, exe)
+    except TypeError:
+        try:
+            return target(argv)      # some builds use main(argv=None)
+        except TypeError:
+            return target()          # last resort
+        
+
 def run():
     # Wrap main with line_profiler if enabled
     target = r2t_main
@@ -52,7 +65,7 @@ def run():
     if DO_CP:
         pr = cProfile.Profile()
         pr.enable()
-        target()        # read2tree.main will parse sys.argv from this wrapper invocation
+        call_main(target)      # read2tree.main will parse sys.argv from this wrapper invocation
         pr.disable()
 
         # Save raw stats for snakeviz/qcachegrind etc.
@@ -71,7 +84,7 @@ def run():
         ps.sort_stats("cumtime").print_stats(TOP_N)
         print(buf.getvalue())
     else:
-        target()
+        call_main(wrapped)
 
     if lp:
         # Save + print line-by-line stats

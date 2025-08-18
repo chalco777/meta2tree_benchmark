@@ -117,7 +117,7 @@ However no consensus was generated for any species in the reference, so I tried 
 
 ```bash
 
-cat PCO1271_control_unmapped.fastq | seqkit sample -p 0.1 | seqkit seq --min-len 1000 --min-qual 10 | seqkit head -n 200000 -o PCO1271_control_test2.fastq
+cat PCO1271_control_unmapped.fastq | seqkit sample -p 0.1 | seqkit seq --min-len 1000 --min-qual 10 | seqkit head -n 80000 -o PCO1271_control_test2.fastq
 sbatch r2t_meta.slurm
 
 ```

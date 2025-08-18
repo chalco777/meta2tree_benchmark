@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=r2t_3test
 #SBATCH --account=proj-gm0001
-#SBATCH --partition=long
+#SBATCH --partition=medium
 #SBATCH --cpus-per-task=24
 #SBATCH --mem=96G
 #SBATCH --output=r2t_meta_test_%j.out
@@ -12,11 +12,10 @@ source ~/.bashrc
 conda activate r2t_meta
 
 PROJECT="/stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta"
-R2T_TEST_DIR="${PROJECT}/results/r2t_test3"
+R2T_TEST_DIR="${PROJECT}/results/r2t_test4"
 MARKER_DIR="${R2T_TEST_DIR}/marker_genes"
 DNA_REF="${R2T_TEST_DIR}/dna_ref.fa"
-OUT_DIR="${R2T_TEST_DIR}/r2t_test3"
-LOGDIR=${R2T_TEST_DIR}
+OUT_DIR="${R2T_TEST_DIR}/r2t_test4"
 
 READS_DIR="${PROJECT}/results/human_filtering/unmapped_fastq"
 READS="${READS_DIR}/PCO1271_control_test2.fastq"
@@ -24,7 +23,7 @@ READS="${READS_DIR}/PCO1271_control_test2.fastq"
 # -------- Parameters for ONT --------
 T="${SLURM_CPUS_PER_TASK}"
 
-METRICFILE=${LOGDIR}/r2t_%A.metrics
+METRICFILE=r2t_%A.metrics
 TIMECMD=/stornext/snfs170/next-gen/scratch/adrian/local/bin/time
 METRICFILE_RESOLVED="${METRICFILE//%A/${SLURM_ARRAY_JOB_ID:-$SLURM_JOB_ID}}"
 
@@ -35,7 +34,7 @@ export LP=1
 export LP_ADD_MODULE="read2tree.Mapper"
 
 # -------- Single-sample run (your current test) --------
-python ${PROJECT}/scripts/profile_r2t.py -v read2tree \
+python ${PROJECT}/scripts/profile_r2t.py \
   --tree \
   --standalone_path "${MARKER_DIR}" \
   --reads "${READS}" \

@@ -1,2 +1,10 @@
-**/*.out
-**/*.err
+# === Data cruda y derivados pesados ===
+data/**
+
+# === Resultados de pipelines ===
+results/**
+
+# === Logs/outputs del cluster ===
+*.log
+*.err
+*.out

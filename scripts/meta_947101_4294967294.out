@@ -1,4 +1,0 @@
-[INFO] Sylph on CH41_control
-[INFO] Sylph with unknown on CH41_control
-[OK] Sylph done: /stornext/snfs170/next-gen/scratch/adrian/projects/r2t_meta/results/sylph/CH41_control.sylph.tsv
-slurmstepd: error: Detected 2 oom-kill event(s) in StepId=947101.batch. Some of your processes may have been killed by the cgroup out-of-memory handler.
